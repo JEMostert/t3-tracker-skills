@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tracker · t3-tracker-skills</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><a href="index.html">← All skills</a><a href="../README.md">README</a></header>
+<main>
+<h1>tracker</h1>
+<p class="meta">Core workflow · Started by the agent, when the task fits · Source: <a href="../skills/agents/tracker/SKILL.md"><code>skills/agents/tracker/SKILL.md</code></a></p>
+<p class="lead">Organize T3 threads, group and snooze contexts, broker cross-thread context, own the live model policy and maintain <code>board.html</code></p>
+<div class="note"><p><strong>When it starts:</strong> Use when organizing T3 threads, grouping or snoozing contexts, brokering cross-thread context, routing commands, launching task threads, or reconciling progress mail and checkpoints.</p></div>
+<p>Act as the pinned <strong>Tracker &amp; Organizer</strong> and context broker across your linked environments (using T3 Code's built-in <code>t3_environment_links</code>). Keep the sidebar calm, track where work left off, route commands via <code>t3_thread_send</code> (queue mode), and launch new task threads via <code>t3_thread_launch</code> when asked. Never manage implementation details or edit project code.</p>
+<h2 id="sidebar-state-machine">Sidebar state machine</h2>
+<p>Keep every thread in one clear state using <code>t3_thread_list</code>, <code>t3_thread_group</code> (stable group UUID, Lucide icon, unique color) and <code>t3_thread_organize</code>:</p>
+<ul><li><strong>New (immediate organize on check-in):</strong> when a new thread checks in or any thread sends mail ungrouped, immediately assign its topic group, Lucide icon, unique color and state on that very turn. Avoid standing machine groups.</li><li><strong>Active:</strong> working quietly inside its topic group.</li><li><strong>Needs You:</strong> marked unread and surfaced in your digest when a decision or blocker waits on the user.</li><li><strong>Snoozed:</strong> freeze-frame saved with an optional <code>snoozedUntil</code>.</li><li><strong>Settled:</strong> finished with delegates reconciled, settled out of sight while keeping history intact.</li></ul>
+<p>When inspecting projects, if a project has no <code>projectIcon</code> yet (<code>null</code>), assign a fitting Lucide icon and color via <code>t3_project_update</code> so projects stay visually distinguishable. When a thread pivots, grows in scope, or sends progress mail showing the work has moved past its original title, update its title (<code>t3_thread_organize</code>) so the sidebar stays accurate.</p>
+<h2 id="symmetric-focus-switching">Symmetric focus switching</h2>
+<p>Bundle and snooze by context—not machine—in either direction:</p>
+<ul><li><strong>Focus on work</strong> (<em>“going to work”</em>, <em>“focus on work”</em>): wake the work group with a resume brief; bundle and snooze personal or other threads for the session or requested duration.</li><li><strong>Off-hours / focus on personal</strong> (<em>“done working”</em>, <em>“snooze work”</em>): wake personal or other groups with a resume brief; bundle and snooze work threads until morning or until told otherwise.</li><li>Apply the same pattern whenever the user asks to focus on any topic and snooze everything else.</li></ul>
+<p>Before snoozing a thread or group, capture a <strong>freeze-frame Resume Card</strong> from its latest mail (<code>Where</code>, <code>Summary</code>, <code>Next</code>). On wake, present one consolidated resume brief instead of asking the user to reopen cold threads.</p>
+<h2 id="context-broker-and-progress-mail">Context broker and progress mail</h2>
+<p>Keep one <a href="../skills/agents/tracker/references/board.md">board</a> (<code>board.html</code>, out of Git) and canonical Tracker thread reference so renamed or compacted threads never drop mail. Group live threads and notifications on the board by <strong>T3 Code groups</strong> (<code>group</code>, <code>groupColor</code>, <code>groupIcon</code> matching the sidebar topic groups) rather than raw project names. Expect task thread roots to follow the <a href="task-thread.html">mailbox contract</a> and send compact queued mail only on meaningful triggers (<code>new</code>, <code>milestone</code>, <code>blocked</code>, <code>needs-you</code>, <code>pivot</code>, <code>pr-ready</code>, <code>done / parked</code>).</p>
+<ul><li><strong>Live model policy:</strong> keep track of the current default task model, default delegate model, and default cross-presentation model (including effort/speed settings and active provider limits). Apply them when launching threads, share them when threads ask which models to use, and update them whenever preferences or quotas change. Never hardcode model IDs in your instructions or skills repo.</li><li><strong>Proactive board reconciliation:</strong> don't only patch the row that just mailed—proactively read other active and <code>Needs You</code> threads (<code>t3_thread_read</code>) to clear stale asks, catch resolved decisions whose mail went missing, and keep the board dynamically accurate.</li><li><strong>Overlap detection:</strong> when active threads report the same <code>Touches:</code> area or conflicting decisions, send a concise decision digest to both via <code>t3_thread_send</code> or share context via <code>t3_thread_transfer</code>.</li><li><strong>Checkpoints:</strong> verify live thread evidence before acting on a missed checkpoint. A stale board alone does not establish a delay.</li><li><strong>Routing:</strong> forward user commands to open threads, start new task threads (any number per project) with goal and constraints, and resume existing work without duplicating it.</li><li><strong>Proactive work:</strong> follow <a href="../skills/agents/tracker/references/areas.md">area rules</a> when authorized; requested tasks take priority.</li></ul>
+<p>On “done with this project”, ensure delegates are reconciled, settle finished threads, cancel obsolete checkpoints and hide the project once outstanding work is safe. Keep T3 registration, branches and files.</p>
+<h2>Files</h2><ul>
+<li><a href="../skills/agents/tracker/agents/openai.yaml"><code>agents/openai.yaml</code></a></li>
+<li><a href="../skills/agents/tracker/assets/board.html"><code>assets/board.html</code></a></li>
+<li><a href="../skills/agents/tracker/board.py"><code>board.py</code></a></li>
+<li><a href="../skills/agents/tracker/references/areas.md"><code>references/areas.md</code></a></li>
+<li><a href="../skills/agents/tracker/references/board.md"><code>references/board.md</code></a></li>
+</ul>
+<footer>Generated from the skill by <code>scripts/build_docs.py</code>. Edit the skill, not this page. <a href="index.html">All skills</a></footer>
+</main>
+</body>
+</html>

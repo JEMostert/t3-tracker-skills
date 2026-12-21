@@ -1,0 +1,215 @@
+<!doctype html>
+<!-- html-pages base shell: system light/dark + T3 theme tokens. Adapt layout and SVG to fit the subject; see references/examples.html for 10 visual patterns. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Conclusion-First Visual Title</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    /* Neutral system fallbacks (used only when T3 host variables are absent) */
+    --fb-bg: #fafafa;
+    --fb-card: #ffffff;
+    --fb-muted: #f4f4f5;
+    --fb-fg: #18181b;
+    --fb-muted-fg: #66666e;
+    --fb-border: #e4e4e7;
+    --fb-accent: #e4e4e7;
+    --fb-c1: #2563eb;
+    --fb-c2: #0d9488;
+    --fb-c3: #d97706;
+    --fb-c4: #7c3aed;
+    --fb-c5: #dc2626;
+    --fb-c6: #16a34a;
+    --fb-radius: 12px;
+    --fb-sans: Inter, system-ui, -apple-system, sans-serif;
+    --fb-mono: ui-monospace, "SF Mono", Menlo, monospace;
+
+    /* Active theme tokens: inherit T3 Code theme first, fall back to system */
+    --bg: var(--background, var(--fb-bg));
+    --surface: var(--card, var(--fb-card));
+    --surface-2: var(--muted, var(--fb-muted));
+    --fg: var(--foreground, var(--fb-fg));
+    --mut: var(--muted-foreground, var(--fb-muted-fg));
+    --line: var(--border, var(--fb-border));
+    --acc: var(--accent, var(--fb-accent));
+    --c1: var(--chart-1, var(--fb-c1));
+    --c2: var(--chart-2, var(--fb-c2));
+    --c3: var(--chart-3, var(--fb-c3));
+    --c4: var(--chart-4, var(--fb-c4));
+    --c5: var(--chart-5, var(--fb-c5));
+    --c6: var(--chart-6, var(--fb-c6));
+    --r: var(--radius, var(--fb-radius));
+    --sans: var(--font-sans, var(--fb-sans));
+    --mono: var(--font-mono, var(--fb-mono));
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fb-bg: #0f1115;
+      --fb-card: #161920;
+      --fb-muted: #1f242e;
+      --fb-fg: #f4f4f5;
+      --fb-muted-fg: #a1a1aa;
+      --fb-border: #2a2f3a;
+      --fb-accent: #272c36;
+      --fb-c1: #60a5fa;
+      --fb-c2: #2dd4bf;
+      --fb-c3: #fbbf24;
+      --fb-c4: #a78bfa;
+      --fb-c5: #f87171;
+      --fb-c6: #4ade80;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 28px 16px 48px;
+  }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mut);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .eyebrow .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--c1);
+    flex: none;
+  }
+
+  h1 {
+    font-size: clamp(26px, 4.5vw, 40px);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    font-weight: 800;
+    margin: 0 0 10px;
+  }
+  .lead {
+    margin: 0 0 22px;
+    color: var(--mut);
+    font-size: 15px;
+    max-width: 56ch;
+  }
+
+  .stage {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    padding: 22px;
+  }
+  .stage svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .caption {
+    margin: 14px 0 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--mut);
+  }
+
+  .notes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 18px;
+  }
+  .note {
+    border-top: 2px solid var(--line);
+    padding-top: 10px;
+  }
+  .note h2 {
+    margin: 0 0 4px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .note p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--mut);
+  }
+
+  /* Calm explanatory motion */
+  .dash { stroke-dasharray: 6 7; animation: dash 2.2s linear infinite; }
+  .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2.8s ease-in-out infinite; }
+  @keyframes dash { to { stroke-dashoffset: -26; } }
+  @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 0.88; } 50% { transform: scale(1.12); opacity: 1; } }
+
+  @media (max-width: 720px) {
+    .wrap { padding: 20px 14px 36px; }
+    .stage { padding: 16px; }
+    .notes { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="eyebrow"><span class="dot"></span>Context · Revision or Scope</div>
+  <h1>Lead with the conclusion here</h1>
+  <p class="lead">One plain sentence framing what changed or what the diagram reveals.</p>
+
+  <section class="stage" aria-label="Primary visual">
+    <svg viewBox="0 0 720 180" fill="none" role="img" aria-label="Three-stage flow diagram">
+      <rect x="20" y="42" width="176" height="92" rx="12" fill="var(--surface-2)" stroke="var(--line)" stroke-width="1.5"/>
+      <text x="108" y="82" text-anchor="middle" fill="var(--fg)" font-size="14" font-weight="700">Input</text>
+      <text x="108" y="104" text-anchor="middle" fill="var(--mut)" font-size="11.5" font-family="var(--mono)">source state</text>
+
+      <path d="M204 88 H266" stroke="var(--c1)" stroke-width="2.5" stroke-linecap="round" class="dash"/>
+
+      <rect x="272" y="34" width="176" height="108" rx="12" fill="var(--c1)" fill-opacity="0.1" stroke="var(--c1)" stroke-width="2"/>
+      <circle cx="360" cy="66" r="8" fill="var(--c1)" class="pulse"/>
+      <text x="360" y="96" text-anchor="middle" fill="var(--fg)" font-size="14" font-weight="700">Key mechanism</text>
+      <text x="360" y="118" text-anchor="middle" fill="var(--mut)" font-size="11.5" font-family="var(--mono)">what changed</text>
+
+      <path d="M456 88 H518" stroke="var(--c2)" stroke-width="2.5" stroke-linecap="round" class="dash"/>
+
+      <rect x="524" y="42" width="176" height="92" rx="12" fill="var(--c2)" fill-opacity="0.1" stroke="var(--c2)" stroke-width="1.5"/>
+      <text x="612" y="82" text-anchor="middle" fill="var(--fg)" font-size="14" font-weight="700">Outcome</text>
+      <text x="612" y="104" text-anchor="middle" fill="var(--mut)" font-size="11.5" font-family="var(--mono)">verified result</text>
+    </svg>
+    <p class="caption">Short plain caption describing what happens in the visual above.</p>
+  </section>
+
+  <section class="notes" aria-label="Key takeaways">
+    <div class="note">
+      <h2>What changed</h2>
+      <p>One crisp sentence grounded in real evidence.</p>
+    </div>
+    <div class="note">
+      <h2>Why it matters</h2>
+      <p>The concrete effect or tradeoff the reader cares about.</p>
+    </div>
+    <div class="note">
+      <h2>Remaining gap</h2>
+      <p>Any unverified edge or next decision, stated plainly.</p>
+    </div>
+  </section>
+</main>
+</body>
+</html>

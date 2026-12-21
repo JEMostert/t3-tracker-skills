@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>10 Visual Artifact Patterns — Theme-Aligned Gallery</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    /* Neutral system light fallbacks (used only when T3 host variables are absent) */
+    --fb-bg: #fafafa;
+    --fb-card: #ffffff;
+    --fb-muted: #f4f4f5;
+    --fb-fg: #18181b;
+    --fb-muted-fg: #66666e;
+    --fb-border: #e4e4e7;
+    --fb-accent: #e4e4e7;
+    --fb-c1: #2563eb;
+    --fb-c2: #0d9488;
+    --fb-c3: #d97706;
+    --fb-c4: #7c3aed;
+    --fb-c5: #dc2626;
+    --fb-c6: #16a34a;
+    --fb-radius: 14px;
+    --fb-sans: Inter, system-ui, -apple-system, sans-serif;
+    --fb-serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    --fb-mono: ui-monospace, "SF Mono", Menlo, monospace;
+
+    /* Active theme tokens: T3 Code host tokens always win */
+    --bg: var(--background, var(--fb-bg));
+    --surface: var(--card, var(--fb-card));
+    --surface-2: var(--muted, var(--fb-muted));
+    --fg: var(--foreground, var(--fb-fg));
+    --mut: var(--muted-foreground, var(--fb-muted-fg));
+    --line: var(--border, var(--fb-border));
+    --acc: var(--accent, var(--fb-accent));
+    --c1: var(--chart-1, var(--fb-c1));
+    --c2: var(--chart-2, var(--fb-c2));
+    --c3: var(--chart-3, var(--fb-c3));
+    --c4: var(--chart-4, var(--fb-c4));
+    --c5: var(--chart-5, var(--fb-c5));
+    --c6: var(--chart-6, var(--fb-c6));
+    --r: var(--radius, var(--fb-radius));
+    --sans: var(--font-sans, var(--fb-sans));
+    --serif: var(--fb-serif);
+    --mono: var(--font-mono, var(--fb-mono));
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fb-bg: #0f1115;
+      --fb-card: #161920;
+      --fb-muted: #1f242e;
+      --fb-fg: #f4f4f5;
+      --fb-muted-fg: #a1a1aa;
+      --fb-border: #2a2f3a;
+      --fb-accent: #272c36;
+      --fb-c1: #60a5fa;
+      --fb-c2: #2dd4bf;
+      --fb-c3: #fbbf24;
+      --fb-c4: #a78bfa;
+      --fb-c5: #f87171;
+      --fb-c6: #4ade80;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Shell */
+  .shell {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 20px 16px 48px;
+  }
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 14px;
+  }
+  .brand b { display: block; font-size: 15px; letter-spacing: -0.02em; }
+  .brand span { font-size: 11.5px; color: var(--mut); font-family: var(--mono); }
+  .nav-arrows { display: flex; gap: 6px; align-items: center; }
+  .nav-btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--fg);
+    font: 600 12px/1 var(--sans);
+    padding: 7px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .nav-btn:hover { border-color: var(--c1); color: var(--c1); }
+  .counter { font-family: var(--mono); font-size: 11.5px; color: var(--mut); padding: 0 6px; font-variant-numeric: tabular-nums; }
+
+  /* 10-pattern switcher strip */
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 20px;
+  }
+  .tab {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--mut);
+    border-radius: calc(var(--r) * 0.7);
+    padding: 8px 10px;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+  }
+  .tab:hover { color: var(--fg); border-color: var(--fg); }
+  .tab.active {
+    background: var(--fg);
+    color: var(--bg);
+    border-color: var(--fg);
+  }
+  .tab em { font-style: normal; font-family: var(--mono); font-size: 10px; opacity: 0.72; display: block; }
+  .tab strong { font-size: 11.5px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Theme-aligned pattern cards (every pattern inherits host --surface / --fg / --line) */
+  .page {
+    display: none;
+    background: var(--surface);
+    color: var(--fg);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    padding: 28px;
+  }
+  .page.active { display: block; }
+  .page.swap-in { animation: swapIn 0.22s ease; }
+  @keyframes swapIn { from { opacity: 0.45; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; }
+  .two svg { width: 100%; height: auto; display: block; }
+  .full-svg { width: 100%; height: auto; display: block; margin: 14px 0; }
+  .notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
+  .note h4 { margin: 0 0 3px; font-size: 13px; }
+  .note p { margin: 0; font-size: 12.5px; color: var(--mut); }
+  .swatches { display: flex; gap: 6px; align-items: center; }
+  .sw { width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--line); }
+
+  /* Calm explanatory SVG motion */
+  .spin { transform-box: fill-box; transform-origin: center; animation: spin 24s linear infinite; }
+  .spin-r { transform-box: fill-box; transform-origin: center; animation: spin 16s linear infinite reverse; }
+  .dash { stroke-dasharray: 6 7; animation: dash 1.8s linear infinite; }
+  .dash-s { stroke-dasharray: 4 6; animation: dash 3s linear infinite; }
+  .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2.8s ease-in-out infinite; }
+  .float { animation: float 3.4s ease-in-out infinite; }
+  .train { animation: train 4.2s ease-in-out infinite; }
+  .needle { transform-origin: 240px 150px; animation: swing 3.2s ease-in-out infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes dash { to { stroke-dashoffset: -26; } }
+  @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 0.88; } 50% { transform: scale(1.12); opacity: 1; } }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+  @keyframes train { 0% { transform: translateX(0); } 50% { transform: translateX(350px); } 100% { transform: translateX(0); } }
+  @keyframes swing { 0%, 100% { transform: rotate(-42deg); } 50% { transform: rotate(46deg); } }
+
+  /* Pattern structural accents (all strictly bound to T3 / system tokens) */
+  .p1 { --a: var(--c1); --b: var(--c2); --c: var(--c3); }
+  .p1 h2 { font-family: var(--serif); font-size: clamp(28px, 4vw, 42px); line-height: 1.06; margin: 0 0 10px; letter-spacing: -0.02em; }
+  .p1 .note { border-top: 2px solid var(--line); padding-top: 10px; }
+
+  .p2 { --a: var(--c1); --b: var(--c2); font-family: var(--mono); }
+  .p2 h2 { font-size: clamp(24px, 3.6vw, 34px); line-height: 1.12; margin: 0 0 10px; letter-spacing: -0.03em; }
+  .p2 .note { border: 1px dashed var(--line); padding: 10px 12px; border-radius: 6px; }
+
+  .p3 { --a: var(--c5); --b: var(--fg); border-radius: 4px; }
+  .p3 h2 { font-size: clamp(28px, 4.4vw, 46px); font-weight: 900; line-height: 0.98; letter-spacing: -0.045em; margin: 0 0 12px; }
+  .p3 .note { border-top: 3px solid var(--fg); padding-top: 8px; }
+
+  .p4 { --a: var(--c6); --b: var(--c3); --c: var(--c2); }
+  .p4 h2 { font-family: var(--serif); font-size: clamp(26px, 4vw, 38px); font-weight: 600; line-height: 1.08; margin: 0 0 10px; }
+  .p4 .note { border-left: 3px solid var(--a); padding-left: 10px; }
+
+  .p5 { --a: var(--c1); --b: var(--c5); --c: var(--c6); --d: var(--c3); }
+  .p5 h2 { font-size: clamp(26px, 3.8vw, 38px); font-weight: 800; letter-spacing: -0.03em; margin: 0 0 10px; }
+  .p5 .note { background: var(--surface-2); padding: 10px 12px; border-radius: calc(var(--r) * 0.7); border: 1px solid var(--line); }
+
+  .p6 { --a: var(--c5); --b: var(--c1); --c: var(--c3); border-radius: 2px; border: 2px solid var(--fg); }
+  .p6 h2 { font-size: clamp(28px, 4.2vw, 42px); font-weight: 900; letter-spacing: -0.03em; margin: 0 0 10px; text-transform: uppercase; }
+  .p6 .note { border-top: 4px solid var(--b); padding-top: 8px; }
+
+  .p7 { --a: var(--c5); --b: var(--c2); }
+  .p7 h2 { font-size: clamp(28px, 4.2vw, 42px); font-weight: 850; letter-spacing: -0.03em; margin: 0 0 10px; }
+  .p7 .note { border: 1.5px solid var(--b); padding: 10px 12px; border-radius: 8px; box-shadow: 3px 3px 0 color-mix(in srgb, var(--a) 30%, transparent); }
+
+  .p8 { --a: var(--c6); --b: var(--mut); }
+  .p8 h2 { font-size: clamp(26px, 3.6vw, 36px); font-weight: 750; letter-spacing: -0.03em; margin: 0 0 10px; }
+  .p8 .note { border-top: 1px solid var(--line); padding-top: 10px; font-family: var(--mono); }
+
+  .p9 { --a: var(--c3); --b: var(--c4); --c: var(--c2); }
+  .p9 h2 { font-size: clamp(26px, 4vw, 38px); font-weight: 800; letter-spacing: -0.025em; margin: 0 0 10px; }
+  .p9 .note { border: 1px solid var(--line); padding: 10px 12px; border-radius: calc(var(--r) * 0.7); }
+
+  .p10 { --a: var(--c4); --b: var(--c3); --c: var(--c1); border-radius: calc(var(--r) * 1.3); }
+  .p10 h2 { font-size: clamp(26px, 4vw, 38px); font-weight: 800; letter-spacing: -0.025em; margin: 0 0 10px; }
+  .p10 .note { background: var(--surface-2); padding: 12px 14px; border-radius: calc(var(--r) * 0.9); border: 1px solid var(--line); }
+
+  .lead { font-size: 14.5px; color: var(--mut); margin: 0; max-width: 44ch; }
+  .foot-tip { text-align: center; margin-top: 16px; font-size: 11.5px; color: var(--mut); font-family: var(--mono); }
+
+  @media (max-width: 720px) {
+    .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .two, .notes { grid-template-columns: 1fr; }
+    .page { padding: 20px 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <header class="topbar">
+    <div class="brand">
+      <b>10 Visual Artifact Patterns</b>
+      <span>Matches T3 theme tokens &amp; system light/dark · &larr; / &rarr; keys switch patterns</span>
+    </div>
+    <div class="nav-arrows">
+      <button class="nav-btn" id="prevBtn" type="button">&larr; Prev</button>
+      <span class="counter" id="counter">01 / 10</span>
+      <button class="nav-btn" id="nextBtn" type="button">Next &rarr;</button>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs" aria-label="Visual artifact patterns"></nav>
+
+  <!-- 01 Orbital -->
+  <article class="page p1 active" data-num="01" data-name="Orbital">
+    <div class="meta-row">
+      <span style="color:var(--a)">01 · Orbital · Editorial Centerpiece SVG</span>
+      <div class="swatches"><i class="sw" style="background:var(--surface)"></i><i class="sw" style="background:var(--a)"></i><i class="sw" style="background:var(--b)"></i><i class="sw" style="background:var(--c)"></i></div>
+    </div>
+    <div class="two">
+      <div>
+        <h2>Show the idea.<br>Skip the webpage.</h2>
+        <p class="lead">Pairs a calm editorial serif headline with a rotating orbital SVG anchored to host theme colors.</p>
+      </div>
+      <svg viewBox="0 0 360 280" fill="none" role="img" aria-label="Orbital relationship diagram">
+        <circle cx="180" cy="140" r="108" fill="var(--a)" fill-opacity="0.09"/>
+        <g class="spin">
+          <circle cx="180" cy="140" r="100" stroke="var(--fg)" stroke-opacity="0.22" stroke-dasharray="4 8" stroke-width="1.5"/>
+          <circle cx="180" cy="40" r="8" fill="var(--a)"/>
+          <text x="180" y="24" text-anchor="middle" fill="var(--mut)" font-size="10" font-family="var(--mono)">CUSTOM SVG</text>
+        </g>
+        <g class="spin-r">
+          <circle cx="180" cy="140" r="68" stroke="var(--b)" stroke-opacity="0.6" stroke-dasharray="10 6" stroke-width="1.5"/>
+          <circle cx="248" cy="140" r="7" fill="var(--b)"/>
+          <circle cx="112" cy="140" r="6" fill="var(--c)"/>
+        </g>
+        <path d="M112 140 Q146 104 180 140 T248 140" stroke="var(--a)" stroke-width="2" class="dash"/>
+        <circle cx="180" cy="140" r="28" fill="var(--surface)" stroke="var(--a)" stroke-width="2"/>
+        <circle cx="180" cy="140" r="8" fill="var(--a)" class="pulse"/>
+        <text x="180" y="264" text-anchor="middle" fill="var(--mut)" font-size="10" font-family="var(--mono)" letter-spacing="1.4">MOTION · CLARITY · FOCUS</text>
+      </svg>
+    </div>
+    <div class="notes">
+      <div class="note"><h4>Best for</h4><p>Concept explainers, architecture hubs, and executive summaries.</p></div>
+      <div class="note"><h4>Typography</h4><p>Editorial serif headings paired with clean sans notes and mono tags.</p></div>
+      <div class="note"><h4>Motion</h4><p>Slow planetary orbits and a calm pulsing center node.</p></div>
+    </div>
+  </article>
+
+  <!-- 02 Blueprint -->
+  <article class="page p2" data-num="02" data-name="Blueprint">
+    <div class="meta-row">
+      <span style="color:var(--a)">02 · Blueprint · Technical Drafting SVG</span>
+      <div class="swatches"><i class="sw" style="background:var(--surface)"></i><i class="sw" style="background:var(--a)"></i><i class="sw" style="background:var(--b)"></i></div>
+    </div>
+    <div class="two">
+      <div>
+        <h2>Technical clarity,<br>drawn to scale.</h2>
+        <p class="lead">Crisp drafting lines, dimension ticks, and dashed callouts for engineering precision without prose walls.</p>
+      </div>
+      <svg viewBox="0 0 360 240" fill="none" role="img" aria-label="Blueprint schematic diagram">
+        <rect x="20" y="24" width="320" height="192" stroke="var(--a)" stroke-opacity="0.35" stroke-dasharray="4 4"/>
+        <path d="M58 148 L128 106 L220 106 L290 148 L220 186 L128 186 Z" stroke="var(--a)" stroke-width="2" fill="var(--a)" fill-opacity="0.09"/>
+        <path d="M128 106 L128 62 L220 62 L220 106" stroke="var(--b)" stroke-width="2" fill="var(--b)" fill-opacity="0.1"/>
+        <line x1="58" y1="120" x2="290" y2="120" stroke="var(--a)" stroke-width="1.5" class="dash"/>
+        <line x1="128" y1="46" x2="220" y2="46" stroke="var(--fg)" stroke-width="1"/>
+        <text x="174" y="40" text-anchor="middle" fill="var(--fg)" font-size="10">WIDTH: 92u</text>
+        <circle cx="174" cy="146" r="14" stroke="var(--b)" stroke-width="2" class="pulse"/>
+        <text x="174" y="150" text-anchor="middle" fill="var(--fg)" font-size="9">CORE</text>
+        <text x="292" y="102" fill="var(--mut)" font-size="9">FLOW &rarr;</text>
+      </svg>
+    </div>
+    <div class="notes">
+      <div class="note"><h4>Best for</h4><p>System specs, hardware layouts, data contracts, and API flows.</p></div>
+      <div class="note"><h4>Typography</h4><p>Monospace labels with clean numeric callouts and dashed frames.</p></div>
+      <div class="note"><h4>Motion</h4><p>Sliding schematic dashes and a steady inspection ring.</p></div>
+    </div>
+  </article>
+
+  <!-- 03 Swiss Ratios -->
+  <article class="page p3" data-num="03" data-name="Swiss Ratios">
+    <div class="meta-row">
+      <span style="color:var(--a)">03 · Swiss Ratios · Proportional Bars</span>
+      <div class="swatches"><i class="sw" style="background:var(--surface)"></i><i class="sw" style="background:var(--fg)"></i><i class="sw" style="background:var(--a)"></i></div>
+    </div>
+    <h2>MAXIMUM<br>SIGNAL.<br><span style="color:var(--a)">ZERO NOISE.</span></h2>
+    <svg class="full-svg" viewBox="0 0 760 150" fill="none" role="img" aria-label="Proportional comparison bars">
+      <line x1="0" y1="10" x2="760" y2="10" stroke="var(--fg)" stroke-width="2"/>
+      <text x="0" y="42" fill="var(--fg)" font-size="13" font-weight="800">WORDS CUT</text>
+      <rect x="160" y="26" width="510" height="22" fill="var(--a)" fill-opacity="0.16"/>
+      <rect x="160" y="26" width="430" height="22" fill="var(--a)" class="pulse"/>
+      <text x="684" y="42" fill="var(--a)" font-size="14" font-weight="900">&minus;72%</text>
+      <text x="0" y="92" fill="var(--fg)" font-size="13" font-weight="800">SCAN SPEED</text>
+      <rect x="160" y="76" width="510" height="22" fill="var(--fg)" fill-opacity="0.12"/>
+      <rect x="160" y="76" width="374" height="22" fill="var(--fg)"/>
+      <text x="684" y="92" fill="var(--fg)" font-size="14" font-weight="900">3.8&times;</text>
+      <line x1="0" y1="126" x2="760" y2="126" stroke="var(--line)" stroke-width="1"/>
+      <text x="0" y="144" fill="var(--mut)" font-size="10" font-family="var(--mono)">POSTER HIERARCHY · SHARP CORNERS · ONE SIGNAL ACCENT</text>
+    </svg>
+    <div class="notes">
+      <div class="note"><h4>Best for</h4><p>Benchmarks, release scorecards, and before/after metric audits.</p></div>
+      <div class="note"><h4>Typography</h4><p>Ultra-bold sans with tight tracking and crisp dividing rules.</p></div>
+      <div class="note"><h4>Palette</h4><p>Host monochrome foreground plus one signal accent where action sits.</p></div>
+    </div>
+  </article>
+
+  <!-- 04 Branch Tree -->
+  <article class="page p4" data-num="04" data-name="Branch Tree">
+    <div class="meta-row">
+      <span style="color:var(--a)">04 · Branch Tree · Organic Hierarchy SVG</span>
+      <div class="swatches"><i class="sw" style="background:var(--surface)"></i><i class="sw" style="background:var(--a)"></i><i class="sw" style="background:var(--b)"></i><i class="sw" style="background:var(--c)"></i></div>
+    </div>
+    <div class="two">
+      <div>
+        <h2>Calm, branching<br>clarity for big ideas.</h2>
+        <p class="lead">Natural curves turn dense dependency trees and concept hierarchies into something effortless to scan.</p>
+      </div>
+      <svg viewBox="0 0 360 250" fill="none" role="img" aria-label="Branching tree diagram">
+        <path d="M180 220 C180 160, 180 140, 180 112" stroke="var(--a)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M180 166 C125 162, 92 128, 72 86" stroke="var(--a)" stroke-width="2.5" class="dash-s"/>
+        <path d="M180 156 C238 152, 268 122, 288 80" stroke="var(--b)" stroke-width="2.5" class="dash-s"/>
+        <path d="M180 124 C150 96, 138 72, 134 46" stroke="var(--c)" stroke-width="2" class="dash-s"/>
+        <path d="M180 124 C210 96, 222 72, 226 46" stroke="var(--a)" stroke-width="2" class="dash-s"/>
+        <circle cx="72" cy="86" r="16" fill="var(--a)" fill-opacity="0.16" stroke="var(--a)" stroke-width="2" class="float"/>
+        <circle cx="288" cy="80" r="16" fill="var(--b)" fill-opacity="0.16" stroke="var(--b)" stroke-width="2" class="float"/>
+        <circle cx="134" cy="46" r="12" fill="var(--c)" fill-opacity="0.2" stroke="var(--c)" stroke-width="2"/>
+        <circle cx="226" cy="46" r="12" fill="var(--a)" fill-opacity="0.2" stroke="var(--a)" stroke-width="2"/>
+        <circle cx="180" cy="112" r="20" fill="var(--surface)" stroke="var(--a)" stroke-width="2.5" class="pulse"/>
+        <text x="180" y="116" text-anchor="middle" fill="var(--fg)" font-size="10" font-weight="700">ROOT</text>
+        <text x="72" y="90" text-anchor="middle" fill="var(--fg)" font-size="9">UI</text>
+        <text x="288" y="84" text-anchor="middle" fill="var(--fg)" font-size="9">API</text>
+      </svg>
+    </div>
+    <div class="notes">
+      <div class="note"><h4>Best for</h4><p>Knowledge maps, dependency trees, and module ecosystems.</p></div>
+      <div class="note"><h4>Typography</h4><p>Gentle serif headlines with airy spacing and left-accent notes.</p></div>
+      <div class="note"><h4>Motion</h4><p>Subtle floating leaves and slow dashed branch flow.</p></div>
+    </div>
+  </article>
+
+  <!-- 05 Subway Map -->
+  <article class="page p5" data-num="05" data-name="Subway Map">
+    <div class="meta-row">
+      <span style="color:var(--a)">05 · Subway Map · Multi-Track Transit SVG</span>
+      <div class="swatches"><i class="sw" style="background:var(--a)"></i><i class="sw" style="background:var(--b)"></i><i class="sw" style="background:var(--c)"></i><i class="sw" style="background:var(--d)"></i></div>
+    </div>
+    <h2>Follow the line.<br>Spot every stop.</h2>
+    <svg class="full-svg" viewBox="0 0 760 200" fill="none" role="img" aria-label="Multi-track transit workflow diagram">
+      <path d="M50 70 H300 L370 140 H700" stroke="var(--a)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M50 140 H260 L330 70 H540 L600 105 H700" stroke="var(--b)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M160 140 V40 H470" stroke="var(--c)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="90" cy="70" r="10" fill="var(--surface)" stroke="var(--fg)" stroke-width="4"/>
+      <circle cx="295" cy="105" r="12" fill="var(--surface)" stroke="var(--fg)" stroke-width="4"/>
+      <circle cx="470" cy="70" r="10" fill="var(--surface)" stroke="var(--fg)" stroke-width="4"/>
+      <circle cx="670" cy="140" r="10" fill="var(--surface)" stroke="var(--fg)" stroke-width="4"/>
+      <circle cx="160" cy="140" r="9" fill="var(--surface)" stroke="var(--fg)" stroke-width="3.5"/>
+      <rect x="85" y="132" width="26" height="16" rx="8" fill="var(--d)" stroke="var(--fg)" stroke-width="2" class="train"/>
+      <text x="90" y="48" text-anchor="middle" fill="var(--fg)" font-size="11" font-weight="700">IDEA</text>
+      <text x="295" y="135" text-anchor="middle" fill="var(--fg)" font-size="11" font-weight="700">HUB</text>
+      <text x="470" y="48" text-anchor="middle" fill="var(--fg)" font-size="11" font-weight="700">REVIEW</text>
+      <text x="670" y="172" text-anchor="middle" fill="var(--fg)" font-size="11" font-weight="700">SHIP</text>
+      <text x="160" y="172" text-anchor="middle" fill="var(--mut)" font-size="10">BRANCH</text>
+    </svg>
+    <div class="notes">
+      <div class="note"><h4>Best for</h4><p>Multi-step workflows, PR pipelines, and parallel handoffs.</p></div>
+      <div class="note"><h4>Clarity</h4><p>Distinct chart-token tracks make parallel branches easy to separate.</p></div>
+      <div class="note"><h4>Motion</h4><p>A live token glides between stops to show active progress.</p></div>
+    </div>
+  </article>
+
+  <!-- 06 Bauhaus -->
+  <article class="page p6" data-num="06" data-name="Bauhaus">
+    <div class="meta-row">
+      <span style="color:var(--a)">06 · Bauhaus · Geometric Roles SVG</span>
+      <div class="swatches"><i class="sw" style="background:var(--a)"></i><i class="sw" style="background:var(--b)"></i><i class="sw" style="background:var(--c)"></i></div>
+    </div>
+    <div class="two">
+      <div>
+        <h2>Pure shape.<br>Pure function.</h2>
+        <p class="lead">Circle, triangle, square—each geometric form holds one clear role with zero gradients or ornament.</p>
+      </div>
+      <svg viewBox="0 0 360 250" fill="none" role="img" aria-label="Bauhaus geometric roles diagram">
+        <rect x="28" y="34" width="110" height="110" fill="var(--b)" fill-opacity="0.88"/>
+        <circle cx="215" cy="120" r="68" fill="var(--a)" fill-opacity="0.85" class="pulse"/>
+        <polygon points="150,218 286,218 218,96" fill="var(--c)" fill-opacity="0.9"/>
+        <g class="spin">
+          <circle cx="145" cy="120" r="38" stroke="var(--fg)" stroke-width="4" stroke-dasharray="14 10"/>
+        </g>
+        <line x1="20" y1="224" x2="340" y2="224" stroke="var(--fg)" stroke-width="4"/>
+        <rect x="52" y="76" width="62" height="24" rx="2" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.5"/>
+        <text x="83" y="92" text-anchor="middle" fill="var(--fg)" font-size="11" font-weight="900">BUILD</text>
+        <rect x="188" y="178" width="60" height="24" rx="2" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.5"/>
+        <text x="218" y="194" text-anchor="middle" fill="var(--fg)" font-size="11" font-weight="900">SHIP</text>
+      </svg>
+    </div>
+    <div class="notes">
+      <div class="note"><h4>Best for</h4><p>Big concepts, product principles, and three-part mental models.</p></div>
+      <div class="note"><h4>Identity</h4><p>High-contrast poster framing that breaks away from generic dashboards.</p></div>
+      <div class="note"><h4>Motion</h4><p>Measured geometric rotation and rhythmic focal pulsing.</p></div>
+    </div>
+  </article>
+
+  <!-- 07 Risograph -->
+  <article class="page p7" data-num="07" data-name="Risograph">
+    <div class="meta-row">
+      <span style="color:var(--a)">07 · Risograph · Duotone Overlap SVG</span>
+      <div class="swatches"><i class="sw" style="background:var(--a)"></i><i class="sw" style="background:var(--b)"></i></div>
+    </div>
+    <div class="two">
+      <div>
+        <h2>Two inks.<br>Rich depth.</h2>
+        <p class="lead">Overlapping translucent layers give crisp visual contrast to comparisons, diffs, and retrospectives.</p>
+      </div>
+      <svg viewBox="0 0 360 250" fill="none" role="img" aria-label="Overlapping duotone layers diagram">
+        <rect x="58" y="38" width="176" height="122" rx="14" fill="var(--b)" fill-opacity="0.28" stroke="var(--b)" stroke-width="2" class="float"/>
+        <rect x="116" y="78" width="176" height="122" rx="14" fill="var(--a)" fill-opacity="0.28" stroke="var(--a)" stroke-width="2"/>
+        <circle cx="158" cy="116" r="24" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.5"/>
+        <path d="M84 206 C138 172, 220 226, 286 184" stroke="var(--fg)" stroke-width="2.5" class="dash"/>
+        <rect x="74" y="50" width="74" height="22" rx="6" fill="var(--surface)" stroke="var(--b)" stroke-width="1.5"/>
+        <text x="111" y="65" text-anchor="middle" fill="var(--fg)" font-size="10" font-weight="800" font-family="var(--mono)">LAYER A</text>
+        <rect x="200" y="166" width="74" height="22" rx="6" fill="var(--surface)" stroke="var(--a)" stroke-width="1.5"/>
+        <text x="237" y="181" text-anchor="middle" fill="var(--fg)" font-size="10" font-weight="800" font-family="var(--mono)">LAYER B</text>
+      </svg>
+    </div>
+    <div class="notes">
+      <div class="note"><h4>Best for</h4><p>Weekly recaps, overlapping scopes, and before/after comparisons.</p></div>
+      <div class="note"><h4>Palette</h4><p>Only two theme chart tokens over the host card surface—cohesive automatically.</p></div>
+      <div class="note"><h4>Texture</h4><p>Offset accents and translucent overlap replace heavy grid boxes.</p></div>
+    </div>
+  </article>
+
+  <!-- 08 Live Gauge -->
+  <article class="page p8" data-num="08" data-name="Live Gauge">
+    <div class="meta-row">
+      <span style="color:var(--a)">08 · Live Gauge · Clean Instrument SVG</span>
+      <div class="swatches"><i class="sw" style="background:var(--surface)"></i><i class="sw" style="background:var(--a)"></i><i class="sw" style="background:var(--b)"></i></div>
+    </div>
+    <div class="two">
+      <div>
+        <h2>Read the needle<br>in half a second.</h2>
+        <p class="lead">Inspired by cockpit dials and analog meters. Crisp arcs and one tabular readout cut visual clutter.</p>
+      </div>
+      <svg viewBox="0 0 480 210" fill="none" role="img" aria-label="Semicircular live health gauge">
+        <path d="M100 150 A140 140 0 0 1 380 150" stroke="var(--line)" stroke-width="18" stroke-linecap="round"/>
+        <path d="M100 150 A140 140 0 0 1 318 35" stroke="var(--a)" stroke-width="18" stroke-linecap="round" class="pulse"/>
+        <g class="needle">
+          <line x1="240" y1="150" x2="240" y2="38" stroke="var(--fg)" stroke-width="4" stroke-linecap="round"/>
+        </g>
+        <circle cx="240" cy="150" r="10" fill="var(--fg)"/>
+        <text x="240" y="192" text-anchor="middle" fill="var(--a)" font-size="22" font-weight="800" font-family="var(--mono)">99.2% OK</text>
+        <text x="96" y="178" text-anchor="middle" fill="var(--mut)" font-size="10" font-family="var(--mono)">LOW</text>
+        <text x="384" y="178" text-anchor="middle" fill="var(--mut)" font-size="10" font-family="var(--mono)">MAX</text>
+      </svg>
+    </div>
+    <div class="notes">
+      <div class="note"><h4>Best for</h4><p>Health checks, latency budgets, GPU load, and test pass rates.</p></div>
+      <div class="note"><h4>Typography</h4><p>Tabular monospace numbers that stay steady across updates.</p></div>
+      <div class="note"><h4>Motion</h4><p>Gentle analog needle sweep showing live operating range.</p></div>
+    </div>
+  </article>
+
+  <!-- 09 Storyboard -->
+  <article class="page p9" data-num="09" data-name="Storyboard">
+    <div class="meta-row">
+      <span style="color:var(--a)">09 · Storyboard · Sequential Panels SVG</span>
+      <div class="swatches"><i class="sw" style="background:var(--a)"></i><i class="sw" style="background:var(--b)"></i><i class="sw" style="background:var(--c)"></i></div>
+    </div>
+    <h2>One scene per frame.<br>Instant cause &amp; effect.</h2>
+    <svg class="full-svg" viewBox="0 0 760 190" fill="none" role="img" aria-label="Three-panel sequential storyboard">
+      <rect x="8" y="14" width="224" height="148" rx="12" stroke="var(--line)" stroke-width="2" fill="var(--a)" fill-opacity="0.08"/>
+      <circle cx="80" cy="86" r="24" fill="var(--a)" fill-opacity="0.2" stroke="var(--a)" stroke-width="2.5"/>
+      <path d="M108 86 H196" stroke="var(--a)" stroke-width="3" class="dash"/>
+      <text x="24" y="38" fill="var(--a)" font-size="11" font-weight="800" font-family="var(--mono)">01 · TRIGGER</text>
+      <text x="120" y="144" text-anchor="middle" fill="var(--fg)" font-size="12" font-weight="600">User opens thread</text>
+
+      <path d="M240 88 H260" stroke="var(--fg)" stroke-width="2.5" stroke-linecap="round"/>
+
+      <rect x="268" y="14" width="224" height="148" rx="12" stroke="var(--line)" stroke-width="2" fill="var(--b)" fill-opacity="0.08"/>
+      <rect x="332" y="56" width="96" height="58" rx="10" stroke="var(--b)" stroke-width="2.5" fill="var(--surface)" class="pulse"/>
+      <text x="380" y="90" text-anchor="middle" fill="var(--b)" font-size="11" font-weight="800">CHECK-IN</text>
+      <text x="284" y="38" fill="var(--b)" font-size="11" font-weight="800" font-family="var(--mono)">02 · ACTION</text>
+      <text x="380" y="144" text-anchor="middle" fill="var(--fg)" font-size="12" font-weight="600">Pings Tracker once</text>
+
+      <path d="M500 88 H520" stroke="var(--fg)" stroke-width="2.5" stroke-linecap="round"/>
+
+      <rect x="528" y="14" width="224" height="148" rx="12" stroke="var(--line)" stroke-width="2" fill="var(--c)" fill-opacity="0.08"/>
+      <circle cx="640" cy="85" r="24" fill="var(--c)" fill-opacity="0.2" stroke="var(--c)" stroke-width="2.5"/>
+      <path d="M629 85 L637 93 L653 76" stroke="var(--c)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="544" y="38" fill="var(--c)" font-size="11" font-weight="800" font-family="var(--mono)">03 · RESULT</text>
+      <text x="640" y="144" text-anchor="middle" fill="var(--fg)" font-size="12" font-weight="600">Grouped + icon set</text>
+    </svg>
+    <div class="notes">
+      <div class="note"><h4>Best for</h4><p>User journeys, bug reproductions, and before/during/after fixes.</p></div>
+      <div class="note"><h4>Pacing</h4><p>Three visual frames replace three paragraphs of prose.</p></div>
+      <div class="note"><h4>Motion</h4><p>Subtle pulses guide the eye cleanly from left to right.</p></div>
+    </div>
+  </article>
+
+  <!-- 10 Spatial Zones -->
+  <article class="page p10" data-num="10" data-name="Spatial Zones">
+    <div class="meta-row">
+      <span style="color:var(--a)">10 · Spatial Zones · Workspace Map SVG</span>
+      <div class="swatches"><i class="sw" style="background:var(--a)"></i><i class="sw" style="background:var(--b)"></i><i class="sw" style="background:var(--c)"></i></div>
+    </div>
+    <div class="two">
+      <div>
+        <h2>Where everything<br>lives, at a glance.</h2>
+        <p class="lead">Soft layered regions and dashed links make multi-node topologies and workspace boundaries effortless to read.</p>
+      </div>
+      <svg viewBox="0 0 360 250" fill="none" role="img" aria-label="Spatial zones topology map">
+        <rect x="20" y="28" width="144" height="194" rx="20" fill="var(--a)" fill-opacity="0.12" stroke="var(--a)" stroke-width="1.8"/>
+        <rect x="196" y="28" width="144" height="106" rx="20" fill="var(--c)" fill-opacity="0.14" stroke="var(--c)" stroke-width="1.8"/>
+        <rect x="196" y="152" width="144" height="70" rx="18" fill="var(--b)" fill-opacity="0.14" stroke="var(--b)" stroke-width="1.8" stroke-dasharray="5 5"/>
+        <path d="M164 82 C180 82, 180 82, 196 82" stroke="var(--a)" stroke-width="2.5" class="dash"/>
+        <path d="M164 186 C180 186, 180 186, 196 186" stroke="var(--b)" stroke-width="2.5" class="dash-s"/>
+        <circle cx="92" cy="96" r="18" fill="var(--surface)" stroke="var(--a)" stroke-width="2" class="float"/>
+        <text x="92" y="142" text-anchor="middle" fill="var(--fg)" font-size="12" font-weight="700">Primary Rig</text>
+        <text x="92" y="158" text-anchor="middle" fill="var(--mut)" font-size="10">Local + Tracker</text>
+        <text x="268" y="78" text-anchor="middle" fill="var(--fg)" font-size="12" font-weight="700">Compute Node</text>
+        <text x="268" y="94" text-anchor="middle" fill="var(--mut)" font-size="10">GPU + Services</text>
+        <text x="268" y="186" text-anchor="middle" fill="var(--fg)" font-size="12" font-weight="700">Work Host</text>
+        <text x="268" y="201" text-anchor="middle" fill="var(--mut)" font-size="10">Isolated (standby)</text>
+      </svg>
+    </div>
+    <div class="notes">
+      <div class="note"><h4>Best for</h4><p>Environment maps, service topologies, and multi-host status boards.</p></div>
+      <div class="note"><h4>Feel</h4><p>Spacious rounded zones with zero table or card-grid fatigue.</p></div>
+      <div class="note"><h4>Motion</h4><p>Floating anchors and calm dashed links between connected regions.</p></div>
+    </div>
+  </article>
+
+  <p class="foot-tip">All 10 patterns inherit T3 Code theme tokens automatically and fall back to system Light / Dark standalone.</p>
+</div>
+
+<script>
+  const pages = [...document.querySelectorAll('.page')];
+  const tabsEl = document.getElementById('tabs');
+  const counterEl = document.getElementById('counter');
+  let idx = 0;
+
+  pages.forEach((p, i) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'tab' + (i === 0 ? ' active' : '');
+    btn.innerHTML = `<em>${p.dataset.num}</em><strong>${p.dataset.name}</strong>`;
+    btn.addEventListener('click', () => go(i, true));
+    tabsEl.appendChild(btn);
+  });
+
+  function go(n, animate) {
+    idx = (n + pages.length) % pages.length;
+    pages.forEach((p, i) => {
+      p.classList.remove('swap-in');
+      p.classList.toggle('active', i === idx);
+    });
+    if (animate) {
+      void pages[idx].offsetWidth;
+      pages[idx].classList.add('swap-in');
+    }
+    [...tabsEl.children].forEach((b, i) => b.classList.toggle('active', i === idx));
+    counterEl.textContent = `${String(idx + 1).padStart(2, '0')} / ${pages.length}`;
+    const targetHash = `#style-${pages[idx].dataset.num}`;
+    if (location.hash !== targetHash) {
+      history.replaceState(null, '', targetHash);
+    }
+  }
+
+  function applyHash() {
+    const m = location.hash.match(/^#style-(\d+)$/);
+    if (!m) return;
+    const found = pages.findIndex(p => p.dataset.num === m[1].padStart(2, '0'));
+    if (found >= 0) go(found, false);
+  }
+
+  document.getElementById('prevBtn').addEventListener('click', () => go(idx - 1, true));
+  document.getElementById('nextBtn').addEventListener('click', () => go(idx + 1, true));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') go(idx + 1, true);
+    if (e.key === 'ArrowLeft') go(idx - 1, true);
+  });
+  window.addEventListener('hashchange', applyHash);
+  applyHash();
+</script>
+</body>
+</html>

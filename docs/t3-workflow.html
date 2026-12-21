@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T3 workflow · t3-tracker-skills</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><a href="index.html">← All skills</a><a href="../README.md">README</a></header>
+<main>
+<h1>One tracker, calm sidebar</h1>
+<p class="lead">Work directly in any number of task threads per project. Every thread mails compact status updates to a single pinned Tracker &amp; Organizer that groups, snoozes and brokers context without managing implementation.</p>
+<div class="diagram">
+  <div class="tier"><div class="box you"><b>You</b><span>Chat directly in any task thread or route through Tracker.</span></div></div>
+  <div class="arrow">mailbox envelopes &amp; commands</div>
+  <div class="tier">
+    <div class="box board"><b>Tracker &amp; Organizer</b><span>Groups topics on check-in, sets missing project icons, switches focus, reconciles active threads and links overlaps.</span></div>
+    <div class="box"><b>Task threads</b><span>Any count per project. Check in once, mail triggers to Tracker and orchestrate delegates.</span></div>
+  </div>
+  <div class="arrow">isolated worktrees · peer collaboration inside the thread</div>
+  <div class="tier">
+    <div class="box"><b>Worktree delegate</b><span>Builds, reviews or checks in an isolated checkout; collaborates with peers, never messages Tracker or other top-level threads.</span></div>
+    <div class="box"><b>Test delegate</b><span>Runs targeted checks for an exact commit in its assigned environment.</span></div>
+  </div>
+</div>
+<h2 id="board">Sidebar state machine</h2>
+<p>Replace standing machine groups with topic and focus groups. The <a href="tracker.html">tracker</a> keeps every thread in one clear state: <strong>New</strong> (organized immediately on check-in with a topic group, Lucide icon, unique color and state), <strong>Active</strong> (working quietly), <strong>Needs You</strong> (unread and surfaced in your digest), <strong>Snoozed</strong> (freeze-frame Resume Card saved with optional wake time) or <strong>Settled</strong> (delegates reconciled, out of sight). When inspecting projects, Tracker also assigns a fitting Lucide icon and color via <code>t3_project_update</code> whenever <code>projectIcon</code> is missing, and updates thread titles when work pivots or outgrows the original title.</p>
+<p>Focus switching works both ways: say “going to work” to wake work threads with a resume brief and snooze personal or other threads; say “done working” or “snooze work” to flip back. You can do the same for any topic or context.</p>
+<h2 id="mailbox">Mailbox contract</h2>
+<p>Top-level user-opened task threads read <a href="task-thread.html">task-thread</a> on their first turn and send one compact queued <code>new</code> check-in mail to Tracker so it immediately organizes them (delegates skip check-in). After that, only the task thread root mails Tracker, staying silent on routine inner turns and sending queued updates on meaningful triggers: <code>milestone</code>, <code>blocked</code>, <code>needs-you</code>, <code>pivot</code>, <code>pr-ready</code> and <code>done / parked</code>. When you change direction directly inside a task thread, the root sends a one-line <code>pivot</code> mail so Tracker never goes stale.</p>
+<p>Tracker also owns the live model policy (default task, delegate and cross-presentation models); threads check Tracker when choosing models instead of hardcoding model IDs in your instructions or skills repo.</p>
+<p>Tracker reconciles the board proactively—reading other active and <strong>Needs You</strong> threads rather than only patching the thread that just mailed—to clear stale asks and catch resolved decisions. When two active threads report the same <code>Touches:</code> area or conflicting decisions, Tracker sends a concise decision digest to both or shares context via <code>t3_thread_transfer</code>.</p>
+<h2 id="delegates">Dynamic single-thread orchestration</h2>
+<p>Task threads follow <a href="task-thread.html">task-thread</a> for dynamic single-thread orchestration: the root spawns whatever delegates the work needs (implementation, cross-presentation/review, testing, research) in isolated worktrees from an agreed base ref. Delegates collaborate directly peer-to-peer inside the thread—such as a reviewer iterating directly with an implementer—while respecting the hard boundary that nothing leaves the thread: delegates never message Tracker or other top-level threads directly. Before mailing <code>done</code> or <code>parked</code>, the root preserves or integrates delegate commits, verifies checks on the current commit, and cancels dead or extra runs.</p>
+<h2 id="testing">Check the exact revision</h2>
+<p>Before adding or reviewing tests, make sure every test earns its keep and catches a real fault rather than restating config or internals (optionally pair with <a href="https://github.com/mattpocock/skills">Matt Pocock’s <code>test-design</code> skill</a>).</p>
+<p>Each shared environment handles one test run at a time. The <a href="../skills/agents/task-thread/references/testing.md">test delegate</a> reports which checks passed, failed or never ran and whether the environment is ready for reuse.</p>
+<p>For risky changes or uncertain assumptions, say “Cross-present this change” to request an independent review. The author <a href="cross-presentation.html">explains the change and its tradeoffs</a> to a read-only reviewer, then checks the findings against the evidence. Use <a href="publish.html">publish</a> only when authorized.</p>
+<h2 id="day">Finish or resume</h2>
+<p>“I’m done with this project” settles finished threads after reconciling delegates and hides the project once outstanding work is safe. Resume it using its existing T3 project and files. Decisions and current work stay with the project.</p>
+<footer>The one hand-written page in these docs. Update it when the workflow changes. <a href="index.html">All skills</a></footer>
+</main>
+</body>
+</html>

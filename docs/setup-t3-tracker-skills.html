@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>setup-t3-tracker-skills · t3-tracker-skills</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><a href="index.html">← All skills</a><a href="../README.md">README</a></header>
+<main>
+<h1>setup-t3-tracker-skills</h1>
+<p class="meta">Setup · Started by you, with the phrase or request it names · Source: <a href="../skills/agents/setup-t3-tracker-skills/SKILL.md"><code>skills/agents/setup-t3-tracker-skills/SKILL.md</code></a></p>
+<p class="lead">Install or sync your customized copy of these instructions and skills as symlinks</p>
+<div class="note"><p><strong>When it starts:</strong> Use only when the user asks to "set up t3-tracker-skills" or explicitly requests installing or syncing these instructions and skills.</p></div>
+<p>This repository is a <strong>blueprint</strong> meant to be copied into your own skills repo and customized — trim skills you do not want, adjust the rules to fit your workflow, and only link the repo you own.</p>
+<p>To install your customized copy so a <code>git pull</code> updates every agent, find its local checkout first and use its absolute path as <code>$REPO</code>. Preserve existing edits.</p>
+<p>Link each source to its target (relative sources are inside <code>$REPO</code>):</p>
+<div class="table-wrap"><table><thead><tr><th>Source</th><th>Target</th></tr></thead><tbody><tr><td><code>CLAUDE.md</code></td><td><code>~/.claude/CLAUDE.md</code></td></tr><tr><td><code>AGENTS.md</code></td><td><code>~/.codex/AGENTS.md</code></td></tr><tr><td><code>AGENTS.md</code></td><td><code>~/.gemini/AGENTS.md</code></td></tr><tr><td><code>skills/agents/&lt;name&gt;</code></td><td><code>~/.agents/skills/&lt;name&gt;</code></td></tr><tr><td><code>~/.agents/skills/&lt;name&gt;</code></td><td><code>~/.claude/skills/&lt;name&gt;</code></td></tr><tr><td><code>~/.agents/skills/&lt;name&gt;</code></td><td><code>~/.gemini/config/skills/&lt;name&gt;</code></td></tr><tr><td><code>skills/codex/&lt;name&gt;</code></td><td><code>~/.codex/skills/&lt;name&gt;</code></td></tr></tbody></table></div>
+<p>Codex reads <code>~/.agents/skills</code> itself. Antigravity reads <code>~/.gemini/AGENTS.md</code> and <code>~/.gemini/config/skills</code> by default. It also discovers <code>GEMINI.md</code> and <code>config/AGENTS.md</code>. Use the root <code>AGENTS.md</code> path in the table so T3 Code can mirror it when starting an Antigravity provider. See <a href="https://antigravity.google/docs/rules/#global-rules">Antigravity rules</a>.</p>
+<p>Start a new Antigravity session in T3 Code after setup. On provider startup, T3 Code mirrors <code>~/.gemini/AGENTS.md</code> and <code>~/.gemini/config/skills</code> into its isolated provider profile under <code>~/.t3/userdata/providers/antigravity/&lt;hash&gt;/</code>.</p>
+<p>If an existing profile still needs manual setup, link those paths to <code>AGENTS.md</code> and <code>config/skills</code> in the profile. A folder link keeps new skills visible there. If the profile already has a populated skills folder, keep it and add missing skill links by name. Sync again when your skill list changes. Keep profile-specific rules and skills in place and report conflicts.</p>
+<p>When linking from <code>$REPO</code>, skip hidden folders and anything <code>.gitignore</code> ignores (such as <code>skills/codex/.system</code>). Leave app-managed target folders like <code>~/.codex/skills/.system</code> and <code>~/.claude/skills/synced</code> untouched; the apps manage them directly.</p>
+<p>Rules:</p>
+<ul><li>Create missing parent directories for targets. Let T3 Code create its own profiles. Leave correct links as they are.</li><li>Inspect existing targets, including symlinks, before replacing them. Preserve differing files, directories and links in a unique sibling backup (timestamp plus suffix if needed). Never overwrite a backup.</li><li>In each Antigravity skills folder, keep personal skills in place. Skip a shared link if its name is already in use by a personal skill and report the conflict. If the folder already links to the shared skills, leave that link in place. If it links to a different directory, preserve it and report the skipped target.</li><li>Remove obsolete installation links only when their resolved target is inside <code>$REPO</code>'s managed skill directories. This includes dangling links and per-skill links through <code>~/.agents/skills</code> or <code>~/.gemini/config/skills</code>. Preserve unrelated skills and unknown real directories. Report ambiguity.</li><li>On Windows, use directory junctions or copy if symlinks fail, and say which you used. Copies require another sync after repo updates.</li></ul>
+<p>For other agents (Gemini CLI, Cursor, opencode, ...), only when the user asks: find where that agent reads its global instructions and skills, link <code>AGENTS.md</code> and <code>~/.agents/skills</code> there the same way, and report the paths.</p>
+<p>Verify that installed links resolve to the intended sources and removed skills leave no dangling managed links. In the Antigravity CLI, run <code>/skills</code> to see the loaded skills. To refresh the list in an open conversation, run <code>/skills reload</code>.</p>
+<p>Summarize material replacements, backups and skipped targets. Include full paths when useful.</p>
+<footer>Generated from the skill by <code>scripts/build_docs.py</code>. Edit the skill, not this page. <a href="index.html">All skills</a></footer>
+</main>
+</body>
+</html>

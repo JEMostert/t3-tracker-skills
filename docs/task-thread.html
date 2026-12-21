@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>task-thread · t3-tracker-skills</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><a href="index.html">← All skills</a><a href="../README.md">README</a></header>
+<main>
+<h1>task-thread</h1>
+<p class="meta">Core workflow · Started by the agent, on the first turn of any top-level task thread · Source: <a href="../skills/agents/task-thread/SKILL.md"><code>skills/agents/task-thread/SKILL.md</code></a></p>
+<p class="lead">Check in once with Tracker, mail meaningful updates and orchestrate peer delegates inside the thread</p>
+<div class="note"><p><strong>When it starts:</strong> Read on the first turn of any top-level thread except the pinned Tracker. Checks in once, mails Tracker on meaningful changes, and runs dynamic single-thread orchestration across delegates. (Delegates collaborate inside the thread; only the root messages Tracker or other top-level threads.)</p></div>
+<p>Work directly with the user in any number of task threads per project using <strong>dynamic single-thread orchestration</strong>: delegates collaborate freely inside this thread, and nothing leaves the thread except through the root.</p>
+<h2 id="first-turn-check-in-and-mailbox-contract-root-only">First-turn check-in and mailbox contract (root only)</h2>
+<p>Only the top-level task thread root communicates with the pinned <a href="tracker.html">tracker</a> or other top-level threads. Delegates skip check-in and never mail Tracker.</p>
+<ul><li><strong>First-turn check-in</strong> (<code>new</code>): on the first turn of a user-opened top-level thread, send one compact queued mail (<code>t3_thread_send</code>) to the pinned Tracker so it immediately assigns a topic group, icon, color and state.</li><li><strong>Meaningful triggers only:</strong> keep routine inner turns silent; send queued mail only on <code>new</code>, <code>milestone</code>, <code>blocked</code>, <code>needs-you</code>, <code>pivot</code>, <code>pr-ready</code>, or <code>done / parked</code>.</li><li><strong>Direct-chat pivot:</strong> when the user changes direction directly in this thread, send a 1-line <code>pivot</code> mail on that turn so Tracker never goes stale.</li></ul>
+<pre><code>[STATE] &lt;project/topic&gt; · &lt;thread link&gt;
+Where: &lt;branch @ sha or PR link&gt;
+Summary: &lt;one sentence — what changed or blocked&gt;
+Next: &lt;owner: you | tracker | thread&gt; · &lt;concrete next step&gt;
+Touches: &lt;files/area, optional — enables overlap detection&gt;</code></pre>
+<p>Keep updates concise and actionable. Before accepting a snooze from Tracker, ensure your latest mail carries an up-to-date Resume Card (<code>Where</code>, <code>Summary</code>, <code>Next</code>).</p>
+<h2 id="dynamic-peer-to-peer-orchestration-inside-the-thread">Dynamic peer-to-peer orchestration inside the thread</h2>
+<p>Spawn whatever delegates the task needs—implementation, <a href="cross-presentation.html">cross-presentation</a> / review, testing, or research—using isolated worktrees (<code>isolation: "worktree"</code>) from an agreed base ref whenever parallel edits or builds could collide, with clear outcome, boundaries, checks and done criteria. Use the live default delegate and cross-presentation models owned by <a href="tracker.html">tracker</a>; check with Tracker if they are not already known in this thread.</p>
+<ul><li><strong>Collaborate directly across delegates:</strong> do not bottleneck delegate communication through the root. Encourage delegates to message peer delegates on the same level and delegates they create (for example, a review or cross-presentation delegate iterating directly with an implementation delegate, or an implementer coordinating with a test delegate). Share peer identifiers when handing off collaborative work.</li><li><strong>Hard boundary (nothing leaves the thread):</strong> delegates <strong>never</strong> message the pinned Tracker or other top-level task threads directly. Only the task thread root communicates outside this thread.</li><li><strong>Stay responsive:</strong> start independent work while a dependency is pending, avoid duplicating active work, and use a fresh delegate task for each independent review or recheck.</li></ul>
+<h2 id="reconciliation-testing-and-handoffs">Reconciliation, testing and handoffs</h2>
+<p>Before mailing <code>done</code> or <code>parked</code> to Tracker, integrate or record every delegate branch/SHA, verify checks on the current commit, settle finished delegates after preserving their commits and requested previews, and cancel any dead or extra runs.</p>
+<ul><li>Queue shared environment checks through the <a href="../skills/agents/task-thread/references/testing.md">test queue</a> and review evidence for the current commit.</li><li>Use <a href="cross-presentation.html">cross-presentation</a> when changes are substantial, risky or rest on an uncertain assumption.</li><li>Keep work local unless publishing is authorized; use <a href="publish.html">publish</a> for full stop, full send or babysitting.</li></ul>
+<h2>Files</h2><ul>
+<li><a href="../skills/agents/task-thread/agents/openai.yaml"><code>agents/openai.yaml</code></a></li>
+<li><a href="../skills/agents/task-thread/references/testing.md"><code>references/testing.md</code></a></li>
+</ul>
+<footer>Generated from the skill by <code>scripts/build_docs.py</code>. Edit the skill, not this page. <a href="index.html">All skills</a></footer>
+</main>
+</body>
+</html>

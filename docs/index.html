@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>t3-tracker-skills</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><a href="../README.md">README</a><a href="../CLAUDE.md">CLAUDE.md</a></header>
+<main>
+<h1>t3-tracker-skills</h1>
+<p class="lead">One calm pinned <strong>Tracker</strong>, any number of <strong>task threads</strong>, and a live local <code>board.html</code> in <a href="https://github.com/pingdotgg/t3code">T3 Code</a>.</p>
+<figure style="margin:20px 0"><img src="../assets/t3-tracker-mockup.png" alt="Mockup painting of the T3 Code interface with a pinned Tracker sidebar, queued mailbox updates, and board.html" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--line)"><figcaption style="font-size:13px;color:var(--muted);margin-top:6px">Sanitized interface mockup painted procedurally with LoomScript. All projects, groups, and hosts shown are fictional.</figcaption></figure>
+<nav class="toc" aria-label="Contents"><a href="#start">Start here</a><a href="#skills">Skills</a><a href="#layout">Layout</a><a href="#install">Install</a><a href="#changing">Changing things</a><a href="#credits">Credits</a></nav>
+<h2 id="start">Start here</h2>
+<p>This repo is a small blueprint meant to be copied and customized — trim skills you do not want and adapt the rules to your taste. Organize work with one pinned tracker, work directly in task threads while delegates collaborate inside the thread, and keep a local <code>board.html</code>. <a href="t3-workflow.html">Read the T3 workflow guide</a>.</p>
+<h2 id="skills">Skills</h2>
+<h3>Core workflow</h3>
+<div class="skills">
+  <a class="card" href="tracker.html"><b>tracker</b><span>Organize T3 threads, group and snooze contexts, broker cross-thread context, own the live model policy and maintain <code>board.html</code></span></a>
+  <a class="card" href="task-thread.html"><b>task-thread</b><span>Check in once with Tracker, mail meaningful updates and orchestrate peer delegates inside the thread</span></a>
+</div>
+<h3>Optional companions (keep or delete to taste)</h3>
+<div class="skills">
+  <a class="card" href="cross-presentation.html"><b>cross-presentation</b><span>Present what changed and why, then ask another model for an independent review</span></a>
+  <a class="card" href="html-pages.html"><b>html-pages</b><span>Show comparisons, progress and interactive explanations with inline SVG and HTML</span></a>
+  <a class="card" href="publish.html"><b>publish</b><span>Full stop leaves a draft PR open, full send authorizes merging, babysit watches checks and feedback</span></a>
+</div>
+<h3>Setup</h3>
+<div class="skills">
+  <a class="card" href="setup-t3-tracker-skills.html"><b>setup-t3-tracker-skills</b><span>Install or sync your customized copy of these instructions and skills as symlinks</span></a>
+</div>
+<h2 id="layout">Layout</h2>
+<div class="table-wrap"><table><thead><tr><th>Path</th><th>What it is</th><th>Installed at</th></tr></thead><tbody><tr><td><code>CLAUDE.md</code></td><td>Starter global instructions for Claude Code</td><td><code>~/.claude/CLAUDE.md</code></td></tr><tr><td><code>AGENTS.md</code></td><td>Starter global instructions for Codex and Antigravity</td><td><code>~/.codex/AGENTS.md</code> and <code>~/.gemini/AGENTS.md</code></td></tr><tr><td><code>skills/agents/&lt;name&gt;</code></td><td>Skills for every agent</td><td><code>~/.agents/skills/&lt;name&gt;</code>, linked from <code>~/.claude/skills/&lt;name&gt;</code> and <code>~/.gemini/config/skills/&lt;name&gt;</code></td></tr><tr><td><code>skills/codex/&lt;name&gt;</code></td><td>Codex-only skills (when present)</td><td><code>~/.codex/skills/&lt;name&gt;</code></td></tr><tr><td><code>assets/</code></td><td>Rendered LoomScript interface mockup PNG (<code>t3-tracker-mockup.png</code>)</td><td>—</td></tr><tr><td><code>docs/</code></td><td>One generated HTML page per skill, an index and the T3 workflow guide</td><td>—</td></tr></tbody></table></div>
+<h2 id="install">Install</h2>
+<p>Copy or fork what you need into your own skills repo, trim it down, and then ask an agent to <em>"set up t3-tracker-skills"</em> (or follow <a href="setup-t3-tracker-skills.html">setup-t3-tracker-skills</a>).</p>
+<p>That skill installs every path in the table above as <strong>symlinks</strong> so a <code>git pull</code> updates all your agents at once, backs up anything it replaces, and leaves app-managed folders (<code>~/.codex/skills/.system</code>, <code>~/.claude/skills/synced</code>) and your personal skills untouched.</p>
+<pre><code># Optional: try the local board helper right away
+python3 skills/agents/tracker/board.py board.html init personal
+python3 skills/agents/tracker/board.py board.html report my-app task-1 \
+  '{"title":"Billing dashboard","group":"Web App","groupColor":"sky","groupIcon":"app-window","state":"building"}'</code></pre>
+<h2 id="changing">Changing things</h2>
+<ul><li>Keep <code>CLAUDE.md</code> and <code>AGENTS.md</code> identical and minimal. Put task details in the relevant skill.</li><li>Start every description of a skill the agent may start with "Use when", "Use only", or "Read on", and keep <code>: </code> out of unquoted descriptions so the YAML stays valid.</li><li>Never hardcode model IDs, personal paths, hostnames, emails, or environment UUIDs in this repo. <a href="tracker.html">Tracker</a> owns the live model policy.</li><li><a href="../tests/test_repo.py">tests/test_repo.py</a> enforces a <strong>strict tracked-file allowlist</strong>, generic leak checks (UUIDs, emails, home paths, private IPs, tokens, model IDs), and noreply commit identities — with zero personal strings committed inside the test file.</li><li>Keep any personal denylist strictly <strong>outside Git</strong> (for example <code>~/.config/git/public-denylist.txt</code>) and enforce it with a local <code>.git/hooks/pre-push</code> hook, paired with GitHub Secret Scanning / Push Protection and <code>.github/workflows/check.yml</code> (<code>gitleaks</code> on full history).</li><li>After any change, run <code>python3 scripts/build_docs.py</code> to rebuild the skill pages and the index, then <code>python3 -m unittest discover -s tests</code> to verify links, docs, the board helper, and allowlist/leak checks.</li><li><code>docs/t3-workflow.html</code> is the one hand-written page; every other page in <code>docs/</code> is generated from the skills and this README.</li></ul>
+<p>For manual skill-selection sanity checks, see <a href="../tests/skill_prompts.md">skill prompts</a> and <a href="../tests/skill_expectations.md">expected outcomes</a>.</p>
+<h2 id="credits">Credits &amp; Further Reading</h2>
+<p>This blueprint was shaped by ideas from across the community. If you want to go deeper or pull in skills intentionally left out of this repo:</p>
+<ul><li><strong>Matt Pocock's skills</strong> — <a href="https://github.com/mattpocock/skills">github.com/mattpocock/skills</a> (<code>test-design</code>, <code>grill-me</code>, <code>grill-with-docs</code>, and more). Not bundled here — install them straight from upstream if you want them.</li><li><strong>Theo's skills</strong> (<code>t3dotgg</code>) — <a href="https://github.com/t3dotgg/tstack">github.com/t3dotgg/tstack</a> (inspiration for <code>full-send</code> / <code>full-stop</code> / <code>babysit-pr</code> PR workflows).</li><li><strong>OpenAI Codex plugins &amp; skills</strong> — <a href="https://github.com/openai/plugins">github.com/openai/plugins</a> (note that <code>openai/skills</code> is deprecated) and <a href="https://github.com/openai/codex">github.com/openai/codex</a>.</li></ul>
+<footer>Generated from the README and the skills by <code>scripts/build_docs.py</code>. Pages use <code>docs/style.css</code>; open any of them straight from disk.</footer>
+</main>
+</body>
+</html>

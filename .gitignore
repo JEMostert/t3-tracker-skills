@@ -1,0 +1,5 @@
+# App-managed skill folders managed directly by Claude and Codex.
+skills/claude/synced/
+skills/codex/.system/
+
+__pycache__/

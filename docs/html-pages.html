@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>html-pages · t3-tracker-skills</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><a href="index.html">← All skills</a><a href="../README.md">README</a></header>
+<main>
+<h1>html-pages</h1>
+<p class="meta">Optional companions (keep or delete to taste) · Started by the agent, when the task fits · Source: <a href="../skills/agents/html-pages/SKILL.md"><code>skills/agents/html-pages/SKILL.md</code></a></p>
+<p class="lead">Show comparisons, progress and interactive explanations with inline SVG and HTML</p>
+<div class="note"><p><strong>When it starts:</strong> Use when a visual would clarify a complex relationship, tradeoff, trend or workflow, or when asked for a diagram, HTML page, visual proof, comparison page or status board.</p></div>
+<p>Identify the question the visual answers. Use plain text for routine updates, simple lists and short explanations. A multi-part request alone is no reason to render a page. For a visual reply, lead with the conclusion and keep essential limitations in chat.</p>
+<p>Default to <strong>creative, visual-first artifacts</strong>—bespoke inline SVGs, calm explanatory motion, and short plain notes anchored directly to the picture. Never default to generic webpages, boilerplate card grids, grid-paper backgrounds, gradient titles or forced dark mode.</p>
+<h2 id="lead-with-visual-patterns">Lead with visual patterns</h2>
+<p>Browse the 10-pattern gallery in <a href="../skills/agents/html-pages/references/examples.html">references/examples.html</a> (<strong>Orbital</strong>, <strong>Blueprint</strong>, <strong>Swiss Ratios</strong>, <strong>Branch Tree</strong>, <strong>Subway Map</strong>, <strong>Bauhaus</strong>, <strong>Risograph</strong>, <strong>Live Gauge</strong>, <strong>Storyboard</strong>, <strong>Spatial Zones</strong>) and pick or adapt whichever visual shape best clarifies the subject.</p>
+<h2 id="pick-the-format">Pick the format</h2>
+<div class="table-wrap"><table><thead><tr><th>Type</th><th>Use for</th><th>Read</th></tr></thead><tbody><tr><td>Inline</td><td>Visual inside a reply: diagram, flow, comparison, gauge or small map</td><td><a href="../skills/agents/html-pages/references/inline.md">inline</a></td></tr><tr><td>Explainer</td><td>How-it-works or plan page with bespoke SVG or live interactive demo</td><td><a href="../skills/agents/html-pages/references/explainer.md">explainer</a></td></tr><tr><td>Proof</td><td>Evidence a change works: claims, checks, screenshots</td><td><a href="../skills/agents/html-pages/references/proof.md">proof</a></td></tr><tr><td>Compare</td><td>Before and after (<code>master</code> vs branch) with zoomed, outlined screenshots</td><td><a href="../skills/agents/html-pages/references/compare.md">compare</a></td></tr><tr><td>Status</td><td>Board of PRs, reviews, checks or tasks</td><td><a href="../skills/agents/html-pages/references/status.md">status</a></td></tr></tbody></table></div>
+<p>Every visual follows <a href="../skills/agents/html-pages/references/style.md">style</a>. Standalone pages start from the system light/dark shell in <a href="../skills/agents/html-pages/assets/page.html">assets/page.html</a>.</p>
+<h2 id="steps">Steps</h2>
+<ol><li><strong>Choose the visual shape and format:</strong> pick a fitting pattern from <a href="../skills/agents/html-pages/references/examples.html">examples.html</a> and read <a href="../skills/agents/html-pages/references/style.md">style</a> plus the format reference above.</li><li><strong>Match the theme always:</strong> inline visuals (<code>html_render</code>) and embedded artifacts MUST use the host's CSS theme variables (<code>--background</code>, <code>--card</code>, <code>--foreground</code>, <code>--muted-foreground</code>, <code>--border</code>, <code>--accent</code>, <code>--chart-1..6</code>, <code>--radius</code>, <code>--font-sans</code>, <code>--font-mono</code>) with zero off-brand background or card colors. Standalone pages default to system light/dark (<code>&lt;meta name="color-scheme" content="light dark"&gt;</code> + <code>@media (prefers-color-scheme: dark)</code>).</li><li><strong>Use real content only:</strong> what you read, ran or measured. Mark estimates explicitly. Title with the conclusion, not the topic, and keep prose short and anchored to the visual.</li><li><strong>Build it:</strong> keep CSS, SVG and JS self-contained inline. Wrap calm explanatory motion in <code>@media (prefers-reduced-motion: reduce)</code> and render at full contrast immediately (no initial <code>opacity: 0</code> fade trap). Run proof and compare screenshots through <a href="../skills/agents/html-pages/scripts/mark_screenshot.py">scripts/mark_screenshot.py</a>.</li><li><strong>Check it:</strong> in T3, run <code>html_preview</code> in both <strong>light</strong> and <strong>dark</strong> appearance and at phone width (<code>~390px</code>); fix console errors, contrast and overflow. Because <code>html_preview</code> loads local images only from absolute paths, preview screenshot pages via a temporary copy with absolute image paths while keeping relative paths in the saved page.</li><li><strong>Show it:</strong> inline uses <code>html_render</code> at the preview's <code>contentHeight</code>. Standalone pages give the file path and show the key visual inline with <code>html_render</code>. Use the T3 browser only for requested browser work.</li></ol>
+<h2 id="where-the-reader-is">Where the reader is</h2>
+<p><code>html_render</code> shows only in your own thread. For <code>t3_thread_send</code> or delegate reports, put a Markdown table or small diagram directly in the message. For an image to post elsewhere, write a <code>.png</code> and give its path.</p>
+<p>Keep plain text for one-fact answers, yes/no replies, or when the user asks for text. Delegate and reviewer reports keep their required evidence format.</p>
+<h2>Files</h2><ul>
+<li><a href="../skills/agents/html-pages/agents/openai.yaml"><code>agents/openai.yaml</code></a></li>
+<li><a href="../skills/agents/html-pages/assets/page.html"><code>assets/page.html</code></a></li>
+<li><a href="../skills/agents/html-pages/references/compare.md"><code>references/compare.md</code></a></li>
+<li><a href="../skills/agents/html-pages/references/examples.html"><code>references/examples.html</code></a></li>
+<li><a href="../skills/agents/html-pages/references/explainer.md"><code>references/explainer.md</code></a></li>
+<li><a href="../skills/agents/html-pages/references/inline.md"><code>references/inline.md</code></a></li>
+<li><a href="../skills/agents/html-pages/references/proof.md"><code>references/proof.md</code></a></li>
+<li><a href="../skills/agents/html-pages/references/status.md"><code>references/status.md</code></a></li>
+<li><a href="../skills/agents/html-pages/references/style.md"><code>references/style.md</code></a></li>
+<li><a href="../skills/agents/html-pages/scripts/mark_screenshot.py"><code>scripts/mark_screenshot.py</code></a></li>
+</ul>
+<footer>Generated from the skill by <code>scripts/build_docs.py</code>. Edit the skill, not this page. <a href="index.html">All skills</a></footer>
+</main>
+</body>
+</html>

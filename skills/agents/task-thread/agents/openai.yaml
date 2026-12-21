@@ -1,0 +1,3 @@
+interface:
+  display_name: "Task Thread"
+  short_description: "Check in with Tracker and run dynamic single-thread orchestration across delegates"

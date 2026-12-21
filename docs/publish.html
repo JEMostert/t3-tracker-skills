@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>publish · t3-tracker-skills</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><a href="index.html">← All skills</a><a href="../README.md">README</a></header>
+<main>
+<h1>publish</h1>
+<p class="meta">Optional companions (keep or delete to taste) · Started by the agent, when the task fits · Source: <a href="../skills/agents/publish/SKILL.md"><code>skills/agents/publish/SKILL.md</code></a></p>
+<p class="lead">Full stop leaves a draft PR open, full send authorizes merging, babysit watches checks and feedback</p>
+<div class="note"><p><strong>When it starts:</strong> Use when the user requests publication, “full stop”, “full send” or PR babysitting.</p></div>
+<p>Follow project rules first. Questions about commands grant no permission.</p>
+<ul><li><strong>Full stop</strong> authorizes publishing the task branch and opening or updating its PR. Leave it open in the project's required draft state.</li><li><strong>Full send</strong> also authorizes merging the verified head once required checks and approvals pass, blockers are resolved and the branch is current.</li><li><strong>Babysit</strong> watches checks and feedback on request. Only fix, push or reply within existing permissions. Watching alone grants no merge authority.</li></ul>
+<p>Review the diff, exercise the change and fix confirmed regressions. Recheck after changes. Keep unrelated work out. Respect history and branch protections. At takeover and before pushing, prevent unintended automatic merges or queue entry. Stop if that cannot be ensured.</p>
+<p>Use the repository template. Prefix GitHub bodies, comments and reviews written for the user with the completed note below.</p>
+<pre><code>&gt; [!NOTE]
+&gt; 🤖 **&lt;model&gt; responding on behalf of &lt;GitHub login&gt;**</code></pre>
+<p>Link published PRs in T3. The coordinator owns event watches and removes them before handoff. Recheck live head, draft status, reviews and checks. Report the PR link, outcome and remaining risks.</p>
+<footer>Generated from the skill by <code>scripts/build_docs.py</code>. Edit the skill, not this page. <a href="index.html">All skills</a></footer>
+</main>
+</body>
+</html>
