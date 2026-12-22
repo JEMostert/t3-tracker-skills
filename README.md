@@ -33,6 +33,33 @@ Look at the mockup above — that is the whole idea in one screen:
 
 Read the full walkthrough in [docs/t3-workflow.html](docs/t3-workflow.html).
 
+## Install
+
+The **recommended way to install** is to paste the prompt below into a **non-project (scratch) thread in T3 Code**:
+
+1. **Clone or fork and trim to taste.** Copy what you want into your own skills repo, remove skills you don't need, and adjust the starter rules and example areas to fit your setup.
+2. **Paste this starter prompt into a non-project thread in T3 Code** (no project attached — just point it at your local repo path or fork URL):
+
+   ```text
+   Set up my t3-tracker-skills repo from <path-or-url-to-your-repo>.
+   Follow skills/agents/setup-t3-tracker-skills/SKILL.md to link the instructions and skills as symlinks, preserving anything I already have.
+   After verifying the links, stop and ask my permission before:
+   1. creating and pinning a new ungrouped Tracker thread (ask where to store board.html outside Git and my preferred live model policy for Tracker, delegates, and cross-presentation — don't hardcode model IDs), and
+   2. organizing existing open threads (list loose threads and propose topic groups, icons, and colors first; don't move, rename, snooze, or settle anything until I approve).
+   ```
+
+   The [setup-t3-tracker-skills](skills/agents/setup-t3-tracker-skills/SKILL.md) skill links every path in the [Layout](#layout) table as **symlinks** so a `git pull` updates all your agents at once, backs up anything it replaces, and leaves app-managed folders (`~/.codex/skills/.system`, `~/.claude/skills/synced`) and your personal skills untouched.
+3. **Finish T3 Code onboarding (ask first).** After linking the skills, the agent should **ask your permission** before making any changes to your T3 Code workspace:
+   - **Create and pin a new ungrouped Tracker thread** — confirming where to store `board.html` (outside Git) and which preferred models you want Tracker to use for itself, delegates, and cross-presentation (never hardcoding exact model IDs in the repo).
+   - **Organize existing open threads into clean topic groups** — listing loose threads and proposing topic groups, icons, and colors first, and waiting for your approval before moving, renaming, snoozing, or settling anything.
+
+```sh
+# Optional: try the local board helper right away
+python3 skills/agents/tracker/board.py board.html init personal
+python3 skills/agents/tracker/board.py board.html report my-app task-1 \
+  '{"title":"Billing dashboard","group":"Web App","groupColor":"sky","groupIcon":"app-window","state":"building"}'
+```
+
 ## Recommended Tracker models (current snapshot)
 
 Tracker doesn't need your heaviest coding model — it mainly routes queued mail, organizes sidebar groups, detects overlaps, and keeps `board.html` up to date, so **fast + cheap + reliable** beats max reasoning.
@@ -55,31 +82,6 @@ Tracker doesn't need your heaviest coding model — it mainly routes queued mail
 | `skills/codex/<name>` | Codex-only skills (when present) | `~/.codex/skills/<name>` |
 | `assets/` | Rendered LoomScript interface mockup PNG (`t3-tracker-mockup.png`) | — |
 | `docs/` | One generated HTML page per skill, an index and the T3 workflow guide | — |
-
-## Install
-
-1. **Clone or fork and trim to taste.** Copy what you want into your own skills repo, remove skills you don't need, and adjust the starter rules and example areas to fit your setup.
-2. **Open a non-project (scratch) thread in T3 Code and paste a starter prompt.** You don't need to attach a project — just point the prompt at your local repo path (or fork URL):
-
-   ```text
-   Set up my t3-tracker-skills repo from <path-or-url-to-your-repo>.
-   Follow skills/agents/setup-t3-tracker-skills/SKILL.md to link the instructions and skills as symlinks, preserving anything I already have.
-   After verifying the links, stop and ask my permission before:
-   1. creating and pinning a new ungrouped Tracker thread (ask where to store board.html outside Git and my preferred live model policy for Tracker, delegates, and cross-presentation — don't hardcode model IDs), and
-   2. organizing existing open threads (list loose threads and propose topic groups, icons, and colors first; don't move, rename, snooze, or settle anything until I approve).
-   ```
-
-   The [setup-t3-tracker-skills](skills/agents/setup-t3-tracker-skills/SKILL.md) skill links every path in the table above as **symlinks** so a `git pull` updates all your agents at once, backs up anything it replaces, and leaves app-managed folders (`~/.codex/skills/.system`, `~/.claude/skills/synced`) and your personal skills untouched.
-3. **Finish T3 Code onboarding (ask first).** After linking the skills, the agent should **ask your permission** before making any changes to your T3 Code workspace:
-   - **Create and pin a new ungrouped Tracker thread** — confirming where to store `board.html` (outside Git) and which preferred models you want Tracker to use for itself, delegates, and cross-presentation (never hardcoding exact model IDs in the repo).
-   - **Organize existing open threads into clean topic groups** — listing loose threads and proposing topic groups, icons, and colors first, and waiting for your approval before moving, renaming, snoozing, or settling anything.
-
-```sh
-# Optional: try the local board helper right away
-python3 skills/agents/tracker/board.py board.html init personal
-python3 skills/agents/tracker/board.py board.html report my-app task-1 \
-  '{"title":"Billing dashboard","group":"Web App","groupColor":"sky","groupIcon":"app-window","state":"building"}'
-```
 
 ## Skills
 
