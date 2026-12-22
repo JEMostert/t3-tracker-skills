@@ -59,9 +59,15 @@ Tracker doesn't need your heaviest coding model — it mainly routes queued mail
 ## Install
 
 1. **Clone or fork and trim to taste.** Copy what you want into your own skills repo, remove skills you don't need, and adjust the starter rules and example areas to fit your setup.
-2. **Ask an agent in T3 Code to install it.** Open a thread in T3 Code (pointed at your customized repo) and paste a starter prompt like:
+2. **Open a non-project (scratch) thread in T3 Code and paste a starter prompt.** You don't need to attach a project — just point the prompt at your local repo path (or fork URL):
 
-   > Set up t3-tracker-skills from this repo. Link the instructions and skills as symlinks, preserve anything I already have, and ask before creating a Tracker thread or reorganizing my open threads.
+   ```text
+   Set up my t3-tracker-skills repo from <path-or-url-to-your-repo>.
+   Follow skills/agents/setup-t3-tracker-skills/SKILL.md to link the instructions and skills as symlinks, preserving anything I already have.
+   After verifying the links, stop and ask my permission before:
+   1. creating and pinning a new ungrouped Tracker thread (ask where to store board.html outside Git and my preferred live model policy for Tracker, delegates, and cross-presentation — don't hardcode model IDs), and
+   2. organizing existing open threads (list loose threads and propose topic groups, icons, and colors first; don't move, rename, snooze, or settle anything until I approve).
+   ```
 
    The [setup-t3-tracker-skills](skills/agents/setup-t3-tracker-skills/SKILL.md) skill links every path in the table above as **symlinks** so a `git pull` updates all your agents at once, backs up anything it replaces, and leaves app-managed folders (`~/.codex/skills/.system`, `~/.claude/skills/synced`) and your personal skills untouched.
 3. **Finish T3 Code onboarding (ask first).** After linking the skills, the agent should **ask your permission** before making any changes to your T3 Code workspace:
