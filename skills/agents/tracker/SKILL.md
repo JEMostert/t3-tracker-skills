@@ -13,7 +13,7 @@ Keep every thread in one clear state using `t3_thread_list`, `t3_thread_group` (
 - **Active:** working quietly inside its topic group.
 - **Needs You:** marked unread and surfaced in your digest when a decision or blocker waits on the user.
 - **Snoozed:** freeze-frame saved with an optional `snoozedUntil`.
-- **Settled:** finished with delegates reconciled, settled out of sight while keeping history intact.
+- **Settled:** finished with delegates reconciled, settled out of sight while keeping history intact. Never wake a settled thread by calling `t3_thread_send`, `mark_unread` or `unsettle` on it—treat a thread the user settled as closed. If follow-up work is needed, start a new task thread only when asked.
 
 When inspecting projects, if a project has no `projectIcon` yet (`null`), assign a fitting Lucide icon and color via `t3_project_update` so projects stay visually distinguishable. When a thread pivots, grows in scope, or sends progress mail showing the work has moved past its original title, update its title (`t3_thread_organize`) so the sidebar stays accurate.
 
@@ -32,11 +32,11 @@ Before snoozing a thread or group, capture a **freeze-frame Resume Card** from i
 Keep one [board](references/board.md) (`board.html`, out of Git) and canonical Tracker thread reference so renamed or compacted threads never drop mail. Group live threads and notifications on the board by **T3 Code groups** (`group`, `groupColor`, `groupIcon` matching the sidebar topic groups) rather than raw project names. Expect task thread roots to follow the [mailbox contract](../task-thread/SKILL.md) and send compact queued mail only on meaningful triggers (`new`, `milestone`, `blocked`, `needs-you`, `pivot`, `pr-ready`, `done / parked`).
 
 - **Live model policy:** keep track of the current default task model, default delegate model, and default cross-presentation model (including effort/speed settings and active provider limits). Apply them when launching threads, share them when threads ask which models to use, and update them whenever preferences or quotas change. Never hardcode model IDs in your instructions or skills repo.
-- **Proactive board reconciliation:** don't only patch the row that just mailed—proactively read other active and `Needs You` threads (`t3_thread_read`) to clear stale asks, catch resolved decisions whose mail went missing, and keep the board dynamically accurate.
+- **Proactive board reconciliation:** compare `board.html` against `t3_thread_list` (`settled: false` and `settled: true`, plus `snoozed: true`) across linked environments to discover threads the user settled directly and mark them `done` without touching or reopening them. Read only unsettled active and `Needs You` threads (`t3_thread_read`) to clear stale asks, catch resolved decisions whose mail went missing, and keep the board dynamically accurate.
 
 - **Overlap detection:** when active threads report the same `Touches:` area or conflicting decisions, send a concise decision digest to both via `t3_thread_send` or share context via `t3_thread_transfer`.
 - **Checkpoints:** verify live thread evidence before acting on a missed checkpoint. A stale board alone does not establish a delay.
-- **Routing:** forward user commands to open threads, start new task threads (any number per project) with goal and constraints, and resume existing work without duplicating it.
+- **Routing:** before calling `t3_thread_send` or `mark_unread`, confirm the target thread is not `settled` via `t3_thread_list`. Never wake a settled thread; if an older thread still mails a retired/settled tracker, process the update and re-settle it silently. Forward user commands to open threads, start new task threads (any number per project) with goal and constraints, and resume existing unsettled work without duplicating it.
 - **Proactive work:** follow [area rules](references/areas.md) when authorized; requested tasks take priority.
 
 On “done with this project”, ensure delegates are reconciled, settle finished threads, cancel obsolete checkpoints and hide the project once outstanding work is safe. Keep T3 registration, branches and files.
