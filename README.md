@@ -58,9 +58,15 @@ Tracker doesn't need your heaviest coding model — it mainly routes queued mail
 
 ## Install
 
-Copy or fork what you need into your own skills repo, trim it down, and then ask an agent to *"set up t3-tracker-skills"* (or follow [setup-t3-tracker-skills](skills/agents/setup-t3-tracker-skills/SKILL.md)).
+1. **Clone or fork and trim to taste.** Copy what you want into your own skills repo, remove skills you don't need, and adjust the starter rules and example areas to fit your setup.
+2. **Ask an agent in T3 Code to install it.** Open a thread in T3 Code (pointed at your customized repo) and paste a starter prompt like:
 
-That skill installs every path in the table above as **symlinks** so a `git pull` updates all your agents at once, backs up anything it replaces, and leaves app-managed folders (`~/.codex/skills/.system`, `~/.claude/skills/synced`) and your personal skills untouched.
+   > Set up t3-tracker-skills from this repo. Link the instructions and skills as symlinks, preserve anything I already have, and ask before creating a Tracker thread or reorganizing my open threads.
+
+   The [setup-t3-tracker-skills](skills/agents/setup-t3-tracker-skills/SKILL.md) skill links every path in the table above as **symlinks** so a `git pull` updates all your agents at once, backs up anything it replaces, and leaves app-managed folders (`~/.codex/skills/.system`, `~/.claude/skills/synced`) and your personal skills untouched.
+3. **Finish T3 Code onboarding (ask first).** After linking the skills, the agent should **ask your permission** before making any changes to your T3 Code workspace:
+   - **Create and pin a new ungrouped Tracker thread** — confirming where to store `board.html` (outside Git) and which preferred models you want Tracker to use for itself, delegates, and cross-presentation (never hardcoding exact model IDs in the repo).
+   - **Organize existing open threads into clean topic groups** — listing loose threads and proposing topic groups, icons, and colors first, and waiting for your approval before moving, renaming, snoozing, or settling anything.
 
 ```sh
 # Optional: try the local board helper right away

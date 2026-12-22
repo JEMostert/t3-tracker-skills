@@ -40,4 +40,13 @@ For other agents (Gemini CLI, Cursor, opencode, ...), only when the user asks: f
 
 Verify that installed links resolve to the intended sources and removed skills leave no dangling managed links. In the Antigravity CLI, run `/skills` to see the loaded skills. To refresh the list in an open conversation, run `/skills reload`.
 
-Summarize material replacements, backups and skipped targets. Include full paths when useful.
+## Post-install in T3 Code (ask first)
+
+After symlinks are verified, **stop and ask the user for permission** before touching their T3 Code workspace:
+
+1. **Tracker thread** — Offer to launch and pin a new ungrouped **Tracker** thread (see [tracker](../tracker/SKILL.md)). Before creating it, ask the user to confirm:
+   - where to keep `board.html` (outside Git, e.g. a local state or projects folder), and
+   - their preferred live model policy for Tracker, delegates, and cross-presentation (never hardcode exact model IDs in the repo or starter rules).
+2. **Existing open threads** — Offer to organize loose open threads into clean topic groups. Inspect and list the loose threads with a proposed grouping plan first (group names, icons, and colors). Never move, rename, snooze, or settle any thread without the user's explicit approval.
+
+Summarize material replacements, backups and skipped targets, plus any pending T3 Code onboarding choices. Include full paths when useful.
